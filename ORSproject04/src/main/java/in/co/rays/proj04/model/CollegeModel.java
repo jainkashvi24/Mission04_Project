@@ -51,7 +51,23 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 		Connection conn = null;
 		try {
 			conn = JDBCDataSource.getConnection();
-			PreparedStatement pstmt = conn.prepareStatement("Update " + getTable() + " set ");
+			conn.setAutoCommit(false);
+
+			PreparedStatement pstmt = conn.prepareStatement("Update " + getTable()
+					+ " set name=?,address=?,state=?,city=?,phone_no=?,created_By=?,modified_by=? where id=?");
+
+			pstmt.setString(1, bean.getName());
+			pstmt.setString(2, bean.getAddress());
+			pstmt.setString(3, bean.getState());
+			pstmt.setString(4, bean.getCity());
+			pstmt.setString(5, bean.getPhoneNo());
+			pstmt.setString(6, bean.getCreatedBy());
+			pstmt.setString(7, bean.getModifiedBy());
+
+			int i = pstmt.executeUpdate();
+			System.out.println(i + " No. of Rows affected");
+			conn.commit();
+			System.out.println("Record Update Successfully");
 		} catch (Exception e) {
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
@@ -68,18 +84,18 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 
 	@Override
 	public CollegeBean getBean() {
-		// TODO Auto-generated method stub
 		return new CollegeBean();
 	}
 
 	@Override
 	public String getWhereClause(CollegeBean bean) {
-		// TODO Auto-generated method stub
-		return null;
+		StringBuffer sql = new StringBuffer("");
+		return sql.toString();
 	}
 
-	/*
-	 * public CollegeBean findByName(String name) { return bean; }
-	 */
+	public CollegeBean findByName(String name) {
+		CollegeBean bean = findByUniqueColumn("name", name);
+		return bean;
+	}
 
 }

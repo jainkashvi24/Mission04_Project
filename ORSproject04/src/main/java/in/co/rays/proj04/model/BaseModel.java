@@ -29,23 +29,24 @@ public abstract class BaseModel<T extends BaseBean> {
 		int pk = 0;
 		try {
 			conn = JDBCDataSource.getConnection();
-			PreparedStatement pstmt = conn.prepareStatement("Select max(id) as id from " + getTable());
+			PreparedStatement pstmt = conn.prepareStatement("Select max(id) from " + getTable());
 			ResultSet rs = pstmt.executeQuery();
 			while (rs.next()) {
-				pk = rs.getInt("id");
+				pk = rs.getInt(1);
+				System.out.println("max id is : " + pk);
 			}
 			rs.close();
 
 		} catch (Exception e) {
 			e.printStackTrace();
-			JDBCDataSource.trnRollBack(conn);
+			 throw new DatabaseException("Exception getting pk");
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
 		return pk + 1;
 	}
 
-	public T findByColumn(String column, String value) {
+	public T findByUniqueColumn(String column, String value) {
 		T bean = null;
 		Connection conn = null;
 		StringBuffer sql = new StringBuffer("Select * from " + getTable() + " where " + column + " = '" + value + "'");
@@ -123,13 +124,14 @@ public abstract class BaseModel<T extends BaseBean> {
 		Connection conn = null;
 		ArrayList<T> list = new ArrayList<T>();
 		StringBuffer sql = new StringBuffer("Select * from " + getTable() + " where 1=1");
-		
-		 sql.append(this.getWhereClause(bean));
-		 
-		 if(pageNo>0) {
-			 
-		 }
-		System.out.println("sql========>");
+
+		sql.append(this.getWhereClause(bean));
+
+		if (pageSize > 0) {
+			pageNo = (pageNo - 1) * pageSize;// index formula
+			sql.append(" limit " + pageNo + "," + pageSize);
+		}
+		System.out.println("sql========>" + sql.toString());
 		try {
 			conn = JDBCDataSource.getConnection();
 			PreparedStatement pstmt = conn.prepareStatement(sql.toString());
@@ -150,17 +152,44 @@ public abstract class BaseModel<T extends BaseBean> {
 
 		return list;
 	}
-	
-	public List<T> list(int pageNo,int pageSize){
-		
-		ArrayList<T> list=new ArrayList<T>();
-		Connection conn=null;
-		
+
+	// Search with pagination
+	public List<T> list(int pageNo, int pageSize) throws ApplicationException {
+
+		ArrayList<T> list = new ArrayList<T>();
+		Connection conn = null;
+		T bean = null;
+
+		StringBuffer sql = new StringBuffer("Select * from " + getTable());
+
+		if (pageSize > 0) {
+			pageNo = (pageNo - 1) * pageSize;
+			sql.append(" limit " + pageNo + "," + pageSize);
+		}
+		System.out.println("SQL =======>" + sql.toString());
+
+		try {
+			conn = JDBCDataSource.getConnection();
+
+			PreparedStatement pstmt = conn.prepareStatement(sql.toString());
+			ResultSet rs = pstmt.executeQuery();
+			while (rs.next()) {
+				bean = getBean();
+				bean.setResultset(rs);
+				list.add(bean);
+			}
+			rs.close();
+		} catch (Exception e) {
+			e.printStackTrace();
+			throw new ApplicationException("Exception:Exception in getting list");
+		} finally {
+			JDBCDataSource.closeConnection(conn);
+		}
 		return list;
 	}
-	
-	public List<T> list(){
-		return list(0,0);
+
+	public List<T> list() throws ApplicationException {
+		return list(0, 0);
 	}
 
 }

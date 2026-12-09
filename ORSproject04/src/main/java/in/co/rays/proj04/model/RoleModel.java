@@ -68,13 +68,11 @@ public class RoleModel extends BaseModel<RoleBean> {
 
 	@Override
 	public String getTable() {
-		// TODO Auto-generated method stub
 		return "st_role";
 	}
 
 	@Override
 	public RoleBean getBean() {
-		// TODO Auto-generated method stub
 		return new RoleBean();
 	}
 
@@ -82,15 +80,16 @@ public class RoleModel extends BaseModel<RoleBean> {
 
 	public RoleBean findByName(String name) {
 
-		RoleBean bean = findByColumn("name", name);
+		RoleBean bean = findByUniqueColumn("name", name);
 
 		return bean;
 	}
 
 	@Override
 	public String getWhereClause(RoleBean bean) {
-		// TODO Auto-generated method stub
-		return null;
+		StringBuffer sql=new StringBuffer("");
+	
+		return sql.toString();
 	}
 
 }

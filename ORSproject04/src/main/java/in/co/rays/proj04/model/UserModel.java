@@ -2,10 +2,14 @@ package in.co.rays.proj04.model;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.util.HashMap;
 
 import in.co.rays.proj04.bean.UserBean;
 import in.co.rays.proj04.exception.ApplicationException;
 import in.co.rays.proj04.exception.DuplicateRecordException;
+import in.co.rays.proj04.util.EmailBuilder;
+import in.co.rays.proj04.util.EmailMessage;
+import in.co.rays.proj04.util.EmailUtility;
 import in.co.rays.proj04.util.JDBCDataSource;
 
 public class UserModel extends BaseModel<UserBean> {
@@ -20,7 +24,7 @@ public class UserModel extends BaseModel<UserBean> {
 			PreparedStatement pstmt = conn
 					.prepareStatement("Insert into " + getTable() + " values(?,?,?,?,?,?,?,?,?,?,?,?,?)");
 
-			pstmt.setLong(1, nextPk());
+			pstmt.setLong(1, bean.getId());
 			pstmt.setString(2, bean.getFirstName());
 			pstmt.setString(3, bean.getLastName());
 			pstmt.setString(4, bean.getLogin());
@@ -28,7 +32,7 @@ public class UserModel extends BaseModel<UserBean> {
 			pstmt.setDate(6, new java.sql.Date(bean.getDob().getTime()));
 			pstmt.setString(7, bean.getMobileNo());
 			pstmt.setLong(8, bean.getRoleId());
-			pstmt.setString(10, bean.getGender());
+			pstmt.setString(9, bean.getGender());
 			pstmt.setString(10, bean.getCreatedBy());
 			pstmt.setString(11, bean.getModifiedBy());
 			pstmt.setTimestamp(12, bean.getCreatedDatetime());
@@ -41,9 +45,9 @@ public class UserModel extends BaseModel<UserBean> {
 
 		} catch (Exception e) {
 			e.printStackTrace();
-			JDBCDataSource.trnRollBack(null);
+			JDBCDataSource.trnRollBack(conn);
 		} finally {
-			JDBCDataSource.closeConnection(null);
+			JDBCDataSource.closeConnection(conn);
 		}
 		return bean.getId();
 	}
@@ -59,14 +63,14 @@ public class UserModel extends BaseModel<UserBean> {
 			pstmt.setString(1, bean.getFirstName());
 			pstmt.setString(2, bean.getLastName());
 			pstmt.setString(3, bean.getLogin());
-            pstmt.setString(4, bean.getPassword());
-            pstmt.setDate(5, new java.sql.Date(bean.getDob().getTime()));
-            pstmt.setString(6,bean.getMobileNo());
-            pstmt.setLong(7,bean.getRoleId());
-            pstmt.setString(8,bean.getGender());
-            pstmt.setString(9,bean.getCreatedBy());
-            pstmt.setString(10,bean.getModifiedBy());
-            pstmt.setLong(11,bean.getId());
+			pstmt.setString(4, bean.getPassword());
+			pstmt.setDate(5, new java.sql.Date(bean.getDob().getTime()));
+			pstmt.setString(6, bean.getMobileNo());
+			pstmt.setLong(7, bean.getRoleId());
+			pstmt.setString(8, bean.getGender());
+			pstmt.setString(9, bean.getCreatedBy());
+			pstmt.setString(10, bean.getModifiedBy());
+			pstmt.setLong(11, bean.getId());
 		} catch (Exception e) {
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
@@ -78,20 +82,59 @@ public class UserModel extends BaseModel<UserBean> {
 
 	@Override
 	public String getTable() {
-		// TODO Auto-generated method stub
 		return "st_user";
 	}
 
 	@Override
 	public UserBean getBean() {
-		// TODO Auto-generated method stub
 		return new UserBean();
 	}
 
 	@Override
 	public String getWhereClause(UserBean bean) {
-		// TODO Auto-generated method stub
-		return null;
+		StringBuffer sql = new StringBuffer("");
+		return sql.toString();
 	}
 
-}
+	public UserBean authenticate(String login, String password) {
+
+		UserBean bean = findByLogin(login);
+
+		if (bean != null && bean.getPassword().equals(password)) {
+			return bean;
+		} else {
+			return null;
+		}
+
+	}
+
+	public UserBean findByLogin(String login) {
+
+		UserBean bean = findByUniqueColumn("login", login);
+		
+		return bean;
+	}
+	
+	public long registerUser(UserBean bean){
+		
+		long pk=add(bean);
+		HashMap<String, String> map = new HashMap<String, String>();
+		EmailMessage msg = new EmailMessage();
+
+		map.put("login", bean.getLogin());
+		map.put("password", bean.getPassword());
+
+		msg.setTo(map.get("login"));
+		msg.setSubject("User Rgistration Information");
+		msg.setMessage(EmailBuilder.getUserRegistrationMessage(map));
+		msg.setMessageType(EmailMessage.HTML_MSG);
+
+		EmailUtility.sendMail(msg);
+		System.out.println("mail send successfully");
+
+		return pk;
+	}
+
+	}
+
+
