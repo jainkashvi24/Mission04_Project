@@ -90,6 +90,8 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 	@Override
 	public String getWhereClause(CollegeBean bean) {
 		StringBuffer sql = new StringBuffer("");
+		
+		
 		return sql.toString();
 	}
 

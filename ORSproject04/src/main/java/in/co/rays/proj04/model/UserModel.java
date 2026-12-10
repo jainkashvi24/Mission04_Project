@@ -24,7 +24,7 @@ public class UserModel extends BaseModel<UserBean> {
 			PreparedStatement pstmt = conn
 					.prepareStatement("Insert into " + getTable() + " values(?,?,?,?,?,?,?,?,?,?,?,?,?)");
 
-			pstmt.setLong(1, bean.getId());
+			pstmt.setLong(1, nextPk());
 			pstmt.setString(2, bean.getFirstName());
 			pstmt.setString(3, bean.getLastName());
 			pstmt.setString(4, bean.getLogin());
@@ -93,6 +93,27 @@ public class UserModel extends BaseModel<UserBean> {
 	@Override
 	public String getWhereClause(UserBean bean) {
 		StringBuffer sql = new StringBuffer("");
+
+		if (bean != null) {
+			if (bean.getId() > 0) {
+				sql.append(" and id = " + bean.getId());
+			}
+			if (bean.getFirstName() != null && bean.getFirstName().length() > 0) {
+				sql.append(" and first_Name like '" + bean.getFirstName() + "%'");
+			}
+			if (bean.getLastName() != null && bean.getLastName().length() > 0) {
+				sql.append(" and last_name like '" + bean.getLastName() + "%'");
+			}
+			if (bean.getLogin() != null && bean.getLogin().length() > 0) {
+				sql.append(" and login like '" + bean.getLogin() + "%'");
+			}
+			if (bean.getPassword() != null && bean.getPassword().length() > 0) {
+				sql.append(" and password like '" + bean.getPassword() + "%'");
+			}
+			if (bean.getDob() != null && bean.getDob().getTime() > 0) {
+				sql.append(" and dob like '" + new java.sql.Date(bean.getDob().getTime()) + "%'");
+			}
+		}
 		return sql.toString();
 	}
 
@@ -111,13 +132,13 @@ public class UserModel extends BaseModel<UserBean> {
 	public UserBean findByLogin(String login) {
 
 		UserBean bean = findByUniqueColumn("login", login);
-		
+
 		return bean;
 	}
-	
-	public long registerUser(UserBean bean){
-		
-		long pk=add(bean);
+
+	public long registerUser(UserBean bean) {
+
+		long pk = add(bean);
 		HashMap<String, String> map = new HashMap<String, String>();
 		EmailMessage msg = new EmailMessage();
 
@@ -135,6 +156,4 @@ public class UserModel extends BaseModel<UserBean> {
 		return pk;
 	}
 
-	}
-
-
+}
