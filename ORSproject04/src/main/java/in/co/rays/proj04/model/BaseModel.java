@@ -39,35 +39,11 @@ public abstract class BaseModel<T extends BaseBean> {
 
 		} catch (Exception e) {
 			e.printStackTrace();
-			 throw new DatabaseException("Exception getting pk");
+			throw new DatabaseException("Exception getting pk");
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
 		return pk + 1;
-	}
-
-	public T findByUniqueColumn(String column, String value) {
-		T bean = null;
-		Connection conn = null;
-		StringBuffer sql = new StringBuffer("Select * from " + getTable() + " where " + column + " = '" + value + "'");
-
-		try {
-			conn = JDBCDataSource.getConnection();
-			PreparedStatement pstmt = conn.prepareStatement(sql.toString());
-			ResultSet rs = pstmt.executeQuery();
-			while (rs.next()) {
-				bean = getBean();
-				bean.setResultset(rs);
-			}
-			rs.close();
-		} catch (Exception e) {
-			e.printStackTrace();
-			throw new ApplicationException("Exception : Excption in getting by column");
-		} finally {
-			JDBCDataSource.closeConnection(conn);
-		}
-
-		return bean;
 	}
 
 	public void delete(int id) {
@@ -92,6 +68,30 @@ public abstract class BaseModel<T extends BaseBean> {
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
+	}
+
+	public T findByUniqueColumn(String column, String value) {
+		T bean = null;
+		Connection conn = null;
+		StringBuffer sql = new StringBuffer("Select * from " + getTable() + " where " + column + " = '" + value + "'");
+
+		try {
+			conn = JDBCDataSource.getConnection();
+			PreparedStatement pstmt = conn.prepareStatement(sql.toString());
+			ResultSet rs = pstmt.executeQuery();
+			while (rs.next()) {
+				bean = getBean();
+				bean.setResultset(rs);
+			}
+			rs.close();
+		} catch (Exception e) {
+			e.printStackTrace();
+			throw new ApplicationException("Exception : Excption in getting by column");
+		} finally {
+			JDBCDataSource.closeConnection(conn);
+		}
+
+		return bean;
 	}
 
 	public T findByPk(long pk) throws ApplicationException {

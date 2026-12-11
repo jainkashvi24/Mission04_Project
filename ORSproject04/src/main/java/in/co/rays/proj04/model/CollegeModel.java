@@ -19,6 +19,12 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 		 * DuplicateRecordException("Duplicate Record Found:College Already exist"); }
 		 */
 		Connection conn = null;
+		CollegeBean existBean = findByName(bean.getName());
+
+		if (existBean != null) {
+			throw new DuplicateRecordException("College already exist");
+		}
+		
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
@@ -37,8 +43,11 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 
 			pstmt.executeUpdate();
 			conn.commit();
+			pstmt.close();
+			
 		} catch (Exception e) {
 			e.printStackTrace();
+			JDBCDataSource.trnRollBack(conn);
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
@@ -49,6 +58,10 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 	public void update(CollegeBean bean) throws ApplicationException, DuplicateRecordException {
 
 		Connection conn = null;
+		CollegeBean existBean=findByName(bean.getName());
+		if(existBean!=null && existBean.getId()!=bean.getId()) {
+			throw new DuplicateRecordException("College already exist");
+		}
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
@@ -90,8 +103,28 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 	@Override
 	public String getWhereClause(CollegeBean bean) {
 		StringBuffer sql = new StringBuffer("");
-		
-		
+		if (bean != null) {
+			if (bean.getId() > 0) {
+				sql.append(" and id=" + bean.getId());
+			}
+			if (bean.getName() != null && bean.getName().length() > 0) {
+				sql.append(" and name like '" + bean.getName() + "%'");
+			}
+			if (bean.getAddress() != null && bean.getAddress().length() > 0) {
+				sql.append(" and address like '" + bean.getAddress() + "%'");
+			}
+			if (bean.getState() != null && bean.getState().length() > 0) {
+				sql.append(" and state like '" + bean.getState() + "%'");
+			}
+			if (bean.getCity() != null && bean.getCity().length() > 0) {
+				sql.append(" and city like '" + bean.getCity() + "%'");
+			}
+			if (bean.getPhoneNo() != null && bean.getPhoneNo().length() > 0) {
+				sql.append(" and phone_no like '" + bean.getPhoneNo() + "%'");
+			}
+
+		}
+
 		return sql.toString();
 	}
 
