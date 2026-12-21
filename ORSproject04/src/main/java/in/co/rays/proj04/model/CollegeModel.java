@@ -13,24 +13,20 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 	@Override
 	public long add(CollegeBean bean) throws ApplicationException, DuplicateRecordException {
 
-		/*
-		 * CollegeBean existBean = findByName(bean.getName()); if (existBean != null) {
-		 * throw new
-		 * DuplicateRecordException("Duplicate Record Found:College Already exist"); }
-		 */
 		Connection conn = null;
+		long pk = nextPk();
 		CollegeBean existBean = findByName(bean.getName());
-
 		if (existBean != null) {
-			throw new DuplicateRecordException("College already exist");
+			throw new DuplicateRecordException("Duplicate Record Found:College Already exist");
 		}
-		
+
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
+
 			PreparedStatement pstmt = conn
 					.prepareStatement("Insert into " + getTable() + " values(?,?,?,?,?,?,?,?,?,?)");
-			pstmt.setInt(1, nextPk());
+			pstmt.setLong(1, pk);
 			pstmt.setString(2, bean.getName());
 			pstmt.setString(3, bean.getAddress());
 			pstmt.setString(4, bean.getState());
@@ -43,47 +39,55 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 
 			pstmt.executeUpdate();
 			conn.commit();
+
 			pstmt.close();
-			
+
 		} catch (Exception e) {
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
+			throw new ApplicationException("Exception in adding college");
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
-		return bean.getId();
+		return pk;
 	}
 
 	@Override
 	public void update(CollegeBean bean) throws ApplicationException, DuplicateRecordException {
 
 		Connection conn = null;
-		CollegeBean existBean=findByName(bean.getName());
-		if(existBean!=null && existBean.getId()!=bean.getId()) {
+		
+		CollegeBean existBean = findByName(bean.getName());
+		if (existBean != null && existBean.getId() != bean.getId()) {
 			throw new DuplicateRecordException("College already exist");
 		}
+		
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 
 			PreparedStatement pstmt = conn.prepareStatement("Update " + getTable()
-					+ " set name=?,address=?,state=?,city=?,phone_no=?,created_By=?,modified_by=? where id=?");
+					+ " set name=?,address=?,state=?,city=?,phone_no=?,modified_by=?,modified_datetime=? where id=?");
 
 			pstmt.setString(1, bean.getName());
 			pstmt.setString(2, bean.getAddress());
 			pstmt.setString(3, bean.getState());
 			pstmt.setString(4, bean.getCity());
 			pstmt.setString(5, bean.getPhoneNo());
-			pstmt.setString(6, bean.getCreatedBy());
-			pstmt.setString(7, bean.getModifiedBy());
+			//pstmt.setString(6, bean.getCreatedBy());
+			pstmt.setString(6, bean.getModifiedBy());
+			pstmt.setTimestamp(7, bean.getModifiedDatetime());
+			pstmt.setLong(8, bean.getId());
 
 			int i = pstmt.executeUpdate();
 			System.out.println(i + " No. of Rows affected");
 			conn.commit();
 			System.out.println("Record Update Successfully");
+			pstmt.close();
 		} catch (Exception e) {
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
+			throw new ApplicationException("Exception in updating college");
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
@@ -128,7 +132,7 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 		return sql.toString();
 	}
 
-	public CollegeBean findByName(String name) {
+	public CollegeBean findByName(String name)throws ApplicationException {
 		CollegeBean bean = findByUniqueColumn("name", name);
 		return bean;
 	}

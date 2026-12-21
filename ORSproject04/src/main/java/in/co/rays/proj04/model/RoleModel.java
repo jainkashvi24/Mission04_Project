@@ -13,12 +13,18 @@ public class RoleModel extends BaseModel<RoleBean> {
 	@Override
 	public long add(RoleBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
+		long pk = nextPk();
+
+		RoleBean existBean = findByName(bean.getName());
+		if (existBean != null) {
+			throw new DuplicateRecordException("Already Exists");
+		}
 
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 			PreparedStatement pstmt = conn.prepareStatement("Insert into " + getTable() + " values(?,?,?,?,?,?,?)");
-			pstmt.setLong(1, nextPk());
+			pstmt.setLong(1, pk);
 			pstmt.setString(2, bean.getName());
 			pstmt.setString(3, bean.getDescription());
 			pstmt.setString(4, bean.getCreatedBy());
@@ -29,37 +35,49 @@ public class RoleModel extends BaseModel<RoleBean> {
 			int i = pstmt.executeUpdate();
 			System.out.println(i + "Rows affected");
 			conn.commit();
+			
+			pstmt.close();
 		} catch (Exception e) {
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
+			throw new ApplicationException("Exception in adding Role");
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
-		return bean.getId();
+		return pk;
 	}
 
 	@Override
 	public void update(RoleBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
 
+		RoleBean existBean = findByName(bean.getName());
+		if (existBean != null && bean.getId() != existBean.getId()) {
+			throw new DuplicateRecordException("Already Exists");
+		}
+
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 
 			PreparedStatement pstmt = conn.prepareStatement(
-					"update " + getTable() + " set name=?,description=?,created_By=?,modified_By=? where id=?");
+					"update " + getTable() + " set name=?,description=?,modified_By=?,modified_datetime=? where id=?");// created_By
 			pstmt.setString(1, bean.getName());
 			pstmt.setString(2, bean.getDescription());
-			pstmt.setString(3, bean.getCreatedBy());
-			pstmt.setString(4, bean.getModifiedBy());
+			// pstmt.setString(3, bean.getCreatedBy());
+			pstmt.setString(3, bean.getModifiedBy());
+			pstmt.setTimestamp(4, bean.getModifiedDatetime());
 			pstmt.setLong(5, bean.getId());
-
 			int i = pstmt.executeUpdate();
 			System.out.println(i + " Rows affected");
 			conn.commit();
+			
+			pstmt.close();
 
 		} catch (Exception e) {
 			e.printStackTrace();
+			JDBCDataSource.trnRollBack(conn);
+			throw new ApplicationException("Exception in updating Role");
 
 		} finally {
 			JDBCDataSource.closeConnection(conn);
@@ -78,7 +96,7 @@ public class RoleModel extends BaseModel<RoleBean> {
 
 	// Business Logic
 
-	public RoleBean findByName(String name) {
+	public RoleBean findByName(String name) throws ApplicationException {
 
 		RoleBean bean = findByUniqueColumn("name", name);
 

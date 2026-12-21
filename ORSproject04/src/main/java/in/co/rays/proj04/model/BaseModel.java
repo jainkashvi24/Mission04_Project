@@ -24,7 +24,7 @@ public abstract class BaseModel<T extends BaseBean> {
 
 	public abstract String getWhereClause(T bean);
 
-	public Integer nextPk() throws DatabaseException {
+	public Integer nextPk() throws DatabaseException, ApplicationException {
 		Connection conn = null;
 		int pk = 0;
 		try {
@@ -39,7 +39,7 @@ public abstract class BaseModel<T extends BaseBean> {
 
 		} catch (Exception e) {
 			e.printStackTrace();
-			throw new DatabaseException("Exception getting pk");
+			throw new ApplicationException("Exception getting pk");
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
@@ -155,37 +155,7 @@ public abstract class BaseModel<T extends BaseBean> {
 
 	// Search with pagination
 	public List<T> list(int pageNo, int pageSize) throws ApplicationException {
-
-		ArrayList<T> list = new ArrayList<T>();
-		Connection conn = null;
-		T bean = null;
-
-		StringBuffer sql = new StringBuffer("Select * from " + getTable());
-
-		if (pageSize > 0) {
-			pageNo = (pageNo - 1) * pageSize;
-			sql.append(" limit " + pageNo + "," + pageSize);
-		}
-		System.out.println("SQL =======>" + sql.toString());
-
-		try {
-			conn = JDBCDataSource.getConnection();
-
-			PreparedStatement pstmt = conn.prepareStatement(sql.toString());
-			ResultSet rs = pstmt.executeQuery();
-			while (rs.next()) {
-				bean = getBean();
-				bean.setResultset(rs);
-				list.add(bean);
-			}
-			rs.close();
-		} catch (Exception e) {
-			e.printStackTrace();
-			throw new ApplicationException("Exception:Exception in getting list");
-		} finally {
-			JDBCDataSource.closeConnection(conn);
-		}
-		return list;
+		return search(null, pageNo, pageSize);
 	}
 
 	public List<T> list() throws ApplicationException {

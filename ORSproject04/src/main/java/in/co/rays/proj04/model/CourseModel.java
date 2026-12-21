@@ -69,19 +69,25 @@ public class CourseModel extends BaseModel<CourseBean> {
 
 	@Override
 	public String getTable() {
-		// TODO Auto-generated method stub
 		return "st_course";
 	}
 
 	@Override
 	public CourseBean getBean() {
-		// TODO Auto-generated method stub
 		return new CourseBean();
 	}
 
 	@Override
 	public String getWhereClause(CourseBean bean) {
-		// TODO Auto-generated method stub
+		StringBuffer sql = new StringBuffer();
+		if (bean != null) {
+			if (bean.getId() > 0) {
+				sql.append(" and id=" + bean.getId());
+			}
+			if (bean.getName() != null && bean.getName().length() > 0) {
+				sql.append(" and name like'" + bean.getName() + "%'");
+			}
+		}
 		return null;
 	}
 

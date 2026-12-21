@@ -13,11 +13,20 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 	@Override
 	public long add(MarksheetBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
+		long pk = nextPk();
+
+		MarksheetBean existBean = findByRollNo(bean.getRollNo());
+		if (existBean != null) {
+			throw new DuplicateRecordException("Record already exists");
+		}
+
 		try {
 			conn = JDBCDataSource.getConnection();
+			conn.setAutoCommit(false);
+
 			PreparedStatement pstmt = conn
 					.prepareStatement("Insert into " + getTable() + " values(?,?,?,?,?,?,?,?,?,?,?)");
-			pstmt.setLong(1, nextPk());
+			pstmt.setLong(1, pk);
 			pstmt.setString(2, bean.getRollNo());
 			pstmt.setLong(3, bean.getStudentId());
 			pstmt.setString(4, bean.getName());
@@ -30,43 +39,50 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 			pstmt.setTimestamp(11, bean.getModifiedDatetime());
 
 			int i = pstmt.executeUpdate();
+			System.out.println(i + " Marksheet Record Added");
 			conn.commit();
 
 		} catch (Exception e) {
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
+			throw new ApplicationException("Exception in adding Marksheet");
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
-		return bean.getId();
+		return pk;
 	}
 
 	@Override
 	public void update(MarksheetBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
+
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
+
 			PreparedStatement pstmt = conn.prepareStatement("update " + getTable()
-					+ " set roll_id=?,student_id=?,name=?,physics=?,chemistry=?,maths=?,created_by=?,modified_by=? where id=?");
+					+ " set roll_id=?,student_id=?,name=?,physics=?,chemistry=?,maths=?,modified_by=?,modified_datetime=? where id=?");
 			pstmt.setString(1, bean.getRollNo());
 			pstmt.setLong(2, bean.getStudentId());
 			pstmt.setString(3, bean.getName());
 			pstmt.setInt(4, bean.getPhysics());
 			pstmt.setInt(5, bean.getChemistry());
 			pstmt.setInt(6, bean.getMaths());
-			pstmt.setString(7, bean.getCreatedBy());
-			pstmt.setString(8, bean.getModifiedBy());
+			// pstmt.setString(7, bean.getCreatedBy());
+			pstmt.setString(7, bean.getModifiedBy());
+			pstmt.setTimestamp(8, bean.getModifiedDatetime());
 			pstmt.setLong(9, bean.getId());
 
 			int i = pstmt.executeUpdate();
 			System.out.println(i + " rows affected");
 			conn.commit();
 			System.out.println("Update Marksheet Successfully");
+			pstmt.close();
 
 		} catch (Exception e) {
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
+			throw new ApplicationException("Exception in updating marksheet");
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
@@ -85,8 +101,35 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 
 	@Override
 	public String getWhereClause(MarksheetBean bean) {
-		StringBuffer sql=new StringBuffer("");
+		StringBuffer sql = new StringBuffer("");
+		if (bean != null) {
+			if (bean.getId() > 0) {
+				sql.append(" and id=" + bean.getId());
+			}
+			if (bean.getRollNo() != null && bean.getRollNo().length() > 0) {
+				sql.append(" and roll_id like '" + bean.getRollNo() + "%'");
+			}
+			if (bean.getStudentId() > 0) {
+				sql.append(" and student_id=" + bean.getStudentId());
+			}
+			if (bean.getName() != null && bean.getName().length() > 0) {
+				sql.append(" and name like '" + bean.getName() + "%'");
+			}
+			if (bean.getPhysics() > 0) {
+				sql.append(" and physics=" + bean.getPhysics());
+			}
+			if (bean.getChemistry() > 0) {
+				sql.append(" and chemistry=" + bean.getChemistry());
+			}
+			if (bean.getMaths() > 0) {
+				sql.append(" and maths=" + bean.getMaths());
+			}
+		}
 		return sql.toString();
+	}
+
+	public MarksheetBean findByRollNo(String roll) throws ApplicationException {
+		return findByUniqueColumn("roll", roll);
 	}
 
 }

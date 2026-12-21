@@ -17,6 +17,13 @@ public class UserModel extends BaseModel<UserBean> {
 	@Override
 	public long add(UserBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
+		long pk = nextPk();
+
+		UserBean existBean = findByLogin(bean.getLogin());
+
+		if (existBean != null) {
+			throw new DuplicateRecordException("User already exists");
+		}
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
@@ -24,7 +31,7 @@ public class UserModel extends BaseModel<UserBean> {
 			PreparedStatement pstmt = conn
 					.prepareStatement("Insert into " + getTable() + " values(?,?,?,?,?,?,?,?,?,?,?,?,?)");
 
-			pstmt.setLong(1, nextPk());
+			pstmt.setLong(1, pk);
 			pstmt.setString(2, bean.getFirstName());
 			pstmt.setString(3, bean.getLastName());
 			pstmt.setString(4, bean.getLogin());
@@ -43,23 +50,31 @@ public class UserModel extends BaseModel<UserBean> {
 			conn.commit();
 			System.out.println("User Added Successfully");
 
+			pstmt.close();
+
 		} catch (Exception e) {
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
+			throw new ApplicationException("Exception in adding user");
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
-		return bean.getId();
+		return pk;
 	}
 
 	@Override
 	public void update(UserBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
+		UserBean existBean = findByLogin(bean.getLogin());
+
+		if (existBean != null && bean.getId() != existBean.getId()) {
+			throw new DuplicateRecordException("User already exists");
+		}
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 			PreparedStatement pstmt = conn.prepareStatement("Update " + getTable()
-					+ " set first_name=?,last_name=?,login=?,password=?,dob=?,mobile_no=?,role_id=?,gender=?,created_by=?,modified_by=? where id=?");
+					+ " set first_name=?,last_name=?,login=?,password=?,dob=?,mobile_no=?,role_id=?,gender=?,modified_by=?,modified_datetime=? where id=?");
 			pstmt.setString(1, bean.getFirstName());
 			pstmt.setString(2, bean.getLastName());
 			pstmt.setString(3, bean.getLogin());
@@ -68,12 +83,20 @@ public class UserModel extends BaseModel<UserBean> {
 			pstmt.setString(6, bean.getMobileNo());
 			pstmt.setLong(7, bean.getRoleId());
 			pstmt.setString(8, bean.getGender());
-			pstmt.setString(9, bean.getCreatedBy());
-			pstmt.setString(10, bean.getModifiedBy());
+			// pstmt.setString(9, bean.getCreatedBy());
+			pstmt.setString(9, bean.getModifiedBy());
+			pstmt.setTimestamp(10, bean.getModifiedDatetime());
 			pstmt.setLong(11, bean.getId());
+
+			pstmt.executeUpdate();
+			System.out.println("User Updated");
+			conn.commit();
+
+			pstmt.close();
 		} catch (Exception e) {
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
+			throw new ApplicationException("Exception in updating user");
 		} finally {
 			JDBCDataSource.closeConnection(conn);
 		}
@@ -99,7 +122,7 @@ public class UserModel extends BaseModel<UserBean> {
 				sql.append(" and id = " + bean.getId());
 			}
 			if (bean.getFirstName() != null && bean.getFirstName().length() > 0) {
-				sql.append(" and first_Name like '" + bean.getFirstName() + "%'");
+				sql.append(" and first_name like '" + bean.getFirstName() + "%'");
 			}
 			if (bean.getLastName() != null && bean.getLastName().length() > 0) {
 				sql.append(" and last_name like '" + bean.getLastName() + "%'");
@@ -110,14 +133,14 @@ public class UserModel extends BaseModel<UserBean> {
 			if (bean.getPassword() != null && bean.getPassword().length() > 0) {
 				sql.append(" and password like '" + bean.getPassword() + "%'");
 			}
-			if (bean.getDob() != null && bean.getDob().getTime() > 0) {
-				sql.append(" and dob like '" + new java.sql.Date(bean.getDob().getTime()) + "%'");
+			if (bean.getDob() != null) {
+				sql.append(" and dob='" + new java.sql.Date(bean.getDob().getTime())+"'");
 			}
 		}
 		return sql.toString();
 	}
 
-	public UserBean authenticate(String login, String password) {
+	public UserBean authenticate(String login, String password) throws ApplicationException {
 
 		UserBean bean = findByLogin(login);
 
@@ -129,14 +152,14 @@ public class UserModel extends BaseModel<UserBean> {
 
 	}
 
-	public UserBean findByLogin(String login) {
+	public UserBean findByLogin(String login) throws ApplicationException {
 
 		UserBean bean = findByUniqueColumn("login", login);
 
 		return bean;
 	}
 
-	public long registerUser(UserBean bean) {
+	public long registerUser(UserBean bean) throws ApplicationException, DuplicateRecordException {
 
 		long pk = add(bean);
 		HashMap<String, String> map = new HashMap<String, String>();
@@ -146,7 +169,7 @@ public class UserModel extends BaseModel<UserBean> {
 		map.put("password", bean.getPassword());
 
 		msg.setTo(map.get("login"));
-		msg.setSubject("User Rgistration Information");
+		msg.setSubject("User Registration Information");
 		msg.setMessage(EmailBuilder.getUserRegistrationMessage(map));
 		msg.setMessageType(EmailMessage.HTML_MSG);
 
