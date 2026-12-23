@@ -41,6 +41,7 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 			int i = pstmt.executeUpdate();
 			System.out.println(i + " Marksheet Record Added");
 			conn.commit();
+			pstmt.close();
 
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -55,13 +56,18 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 	@Override
 	public void update(MarksheetBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
+		MarksheetBean existBean = findByRollNo(bean.getRollNo());
+
+		if (existBean != null && existBean.getId() != bean.getId()) {
+			throw new DuplicateRecordException("Record Already Exists");
+		}
 
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 
 			PreparedStatement pstmt = conn.prepareStatement("update " + getTable()
-					+ " set roll_id=?,student_id=?,name=?,physics=?,chemistry=?,maths=?,modified_by=?,modified_datetime=? where id=?");
+					+ " set roll_no=?,student_id=?,name=?,physics=?,chemistry=?,maths=?,modified_by=?,modified_datetime=? where id=?");
 			pstmt.setString(1, bean.getRollNo());
 			pstmt.setLong(2, bean.getStudentId());
 			pstmt.setString(3, bean.getName());
@@ -107,7 +113,7 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 				sql.append(" and id=" + bean.getId());
 			}
 			if (bean.getRollNo() != null && bean.getRollNo().length() > 0) {
-				sql.append(" and roll_id like '" + bean.getRollNo() + "%'");
+				sql.append(" and roll_no like '" + bean.getRollNo() + "%'");
 			}
 			if (bean.getStudentId() > 0) {
 				sql.append(" and student_id=" + bean.getStudentId());
@@ -129,7 +135,7 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 	}
 
 	public MarksheetBean findByRollNo(String roll) throws ApplicationException {
-		return findByUniqueColumn("roll", roll);
+		return findByUniqueColumn("roll_no", roll);
 	}
 
 }
