@@ -8,7 +8,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-public class BaseListCtl<B extends BaseBean,M extends BaseModel> extends BaseCtl{
+public abstract class BaseListCtl<B extends BaseBean,M extends BaseModel> extends BaseCtl{
 	
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
