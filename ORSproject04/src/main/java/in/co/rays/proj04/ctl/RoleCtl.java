@@ -18,7 +18,7 @@ public class RoleCtl extends BaseCtl<RoleBean, RoleModel> {
 			request.setAttribute("name", "Role Name is required");
 			pass = false;
 		} else if (!DataValidator.isName(request.getParameter("name"))) {
-			request.setAttribute("name", "Role Name contains Alphabates only");
+			request.setAttribute("name", "Role Name contains Alphabetes only");
 			pass = false;
 		}
 
@@ -26,7 +26,7 @@ public class RoleCtl extends BaseCtl<RoleBean, RoleModel> {
 			request.setAttribute("description", "Role Description is required");
 			pass = false;
 		} else if (!DataValidator.isName(request.getParameter("description"))) {
-			request.setAttribute("description", "Role Description contains alphabates only");
+			request.setAttribute("description", "Role Description contains Alphabetes only");
 			pass = false;
 		}
 

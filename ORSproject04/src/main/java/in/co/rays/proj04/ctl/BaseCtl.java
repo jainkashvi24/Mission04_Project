@@ -1,7 +1,6 @@
 package in.co.rays.proj04.ctl;
 
 import java.io.IOException;
-import java.net.http.HttpRequest;
 
 import in.co.rays.proj04.bean.BaseBean;
 import in.co.rays.proj04.exception.DuplicateRecordException;
@@ -51,7 +50,7 @@ public abstract class BaseCtl<B extends BaseBean, M extends BaseModel> extends H
 		return null;
 	}
 
-	public B populateDto(HttpRequest request) {
+	public B populateDto(HttpServletRequest request) {
 		return null;
 	}
 

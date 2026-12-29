@@ -28,7 +28,9 @@
 
 	<a href="<%=ORSView.ROLE_CTL%>">Add Role</a> |
 	<a href="<%=ORSView.ROLE_LIST_CTL%>">Role List</a> |
-	<a href="<%=ORSView.WELCOME_CTL%>">Welcome</a>
+	<a href="<%=ORSView.WELCOME_CTL%>">Welcome</a> |
+	<a href="<%=ORSView.USER_CTL%>">Add User</a> |
+	<a href="<%=ORSView.USER_LIST_CTL%>">User List</a>|
 	<hr>
 </body>
 </html>
