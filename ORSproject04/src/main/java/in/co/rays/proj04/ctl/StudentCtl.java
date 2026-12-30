@@ -17,7 +17,7 @@ public class StudentCtl extends BaseCtl<StudentBean, StudentModel> {
 		if (DataValidator.isNull(request.getParameter("firstName"))) {
 			request.setAttribute("firstName", "First Name is required");
 			pass = false;
-		} else if (DataValidator.isName(request.getParameter("firstName"))) {
+		} else if (!DataValidator.isName(request.getParameter("firstName"))) {
 			request.setAttribute("firstName", "First Name contains alphabets");
 			pass = false;
 		}
@@ -25,7 +25,7 @@ public class StudentCtl extends BaseCtl<StudentBean, StudentModel> {
 		if (DataValidator.isNull(request.getParameter("lastName"))) {
 			request.setAttribute("lastname", "Last Name is required");
 			pass = false;
-		} else if (DataValidator.isName(request.getParameter("lastName"))) {
+		} else if (!DataValidator.isName(request.getParameter("lastName"))) {
 			request.setAttribute("lastName", "Last Name contains alphabets");
 			pass = false;
 		}
@@ -33,7 +33,7 @@ public class StudentCtl extends BaseCtl<StudentBean, StudentModel> {
 		if (DataValidator.isNull(request.getParameter("dob"))) {
 			request.setAttribute("dob", "Date of birth is required");
 			pass = false;
-		} else if (DataValidator.isDate(request.getParameter("dob"))) {
+		} else if (!DataValidator.isDate(request.getParameter("dob"))) {
 			request.setAttribute("dob", "Date of Birth must be in correct format");
 			pass = false;
 		}
@@ -41,7 +41,7 @@ public class StudentCtl extends BaseCtl<StudentBean, StudentModel> {
 		if (DataValidator.isNull(request.getParameter("gender"))) {
 			request.setAttribute("gender", "Gender is required");
 			pass = false;
-		} else if (DataValidator.isName(request.getParameter("gender"))) {
+		} else if (!DataValidator.isName(request.getParameter("gender"))) {
 			request.setAttribute("gender", "Gender contains alphabets only");
 			pass = false;
 		}
@@ -49,9 +49,33 @@ public class StudentCtl extends BaseCtl<StudentBean, StudentModel> {
 		if (DataValidator.isNull(request.getParameter("mobileNo"))) {
 			request.setAttribute("mobileNo", "Mobile No is required");
 			pass = false;
-		} else if (DataValidator.isMobileNo(request.getParameter("mobileNo"))) {
+		} else if (!DataValidator.isMobileNo(request.getParameter("mobileNo"))) {
 			request.setAttribute("mobileNo", "Mobile No only contains number only");
-			pass=false;
+			pass = false;
+		}
+
+		if (DataValidator.isNull(request.getParameter("email"))) {
+			request.setAttribute("email", "Email is required");
+			pass = false;
+		} else if (!DataValidator.isEmail(request.getParameter("email"))) {
+			request.setAttribute("email", "Email must contaions @ & ends with .com");
+			pass = false;
+		}
+
+		if (DataValidator.isNull(request.getParameter("collegeId"))) {
+			request.setAttribute("collegeId", "College Id is required");
+			pass = false;
+		} else if (!DataValidator.isLong(request.getParameter("collegeId"))) {
+			request.setAttribute("collegeId", "College id contains number only");
+			pass = false;
+		}
+
+		if (DataValidator.isNull(request.getParameter("collegeName"))) {
+			request.setAttribute("collegeName", "College Name is required");
+			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("collegeName"))) {
+			request.setAttribute("collegeName", "College Name contains alphabets only");
+			pass = false;
 		}
 
 		return pass;
@@ -66,7 +90,7 @@ public class StudentCtl extends BaseCtl<StudentBean, StudentModel> {
 		bean.setGender(request.getParameter("gender"));
 		bean.setMobileNo(request.getParameter("mobileNo"));
 		bean.setEmail(request.getParameter("email"));
-		bean.setCollegeId(DataUtility.getLong(request.getParameter("id")));
+		bean.setCollegeId(DataUtility.getLong(request.getParameter("collegeId")));
 		bean.setCollegeName(request.getParameter("collegeName"));
 
 		return bean;

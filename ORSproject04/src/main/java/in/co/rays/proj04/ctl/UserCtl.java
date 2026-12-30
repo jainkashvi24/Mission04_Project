@@ -62,11 +62,18 @@ public class UserCtl extends BaseCtl<UserBean, UserModel> {
 		if (DataValidator.isNull(request.getParameter("roleId"))) {
 			request.setAttribute("roleId", "Role Id is required");
 			pass = false;
+		} else if (!DataValidator.isLong(request.getParameter("roleId"))) {
+			request.setAttribute("roleId", "Role Id contains numeric value only");
+			pass = false;
 		}
 
 		if (DataValidator.isNull(request.getParameter("gender"))) {
 			request.setAttribute("gender", "Gender is required");
 			pass = false;
+		}
+		if (!DataValidator.isName(request.getParameter("gender"))) {
+			request.setAttribute("gender", "Gender contains alphabets only ");
+			pass=false;
 		}
 
 		return pass;

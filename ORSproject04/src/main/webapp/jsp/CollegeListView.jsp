@@ -34,7 +34,7 @@
 					<th>State</th>
 					<th>City</th>
 					<th>Phone No</th>
-					<th><a>Edit</a></th>
+					<th>Edit</th>
 				</tr>
 
 				<%
@@ -49,8 +49,9 @@
 					<td><%=bean.getName()%></td>
 					<td><%=bean.getAddress()%></td>
 					<td><%=bean.getState()%></td>
-					<td><%=bean.getCity() %></td>
-					<td><%=bean.getPhoneNo() %></td>
+					<td><%=bean.getCity()%></td>
+					<td><%=bean.getPhoneNo()%></td>
+					<td><a href=#>Edit</a></td>
 				</tr>
 
 				<%
