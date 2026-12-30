@@ -1,7 +1,6 @@
 <%@page import="in.co.rays.proj04.util.ServletUtility"%>
 <%@page import="in.co.rays.proj04.util.DataUtility"%>
 <%@page import="in.co.rays.proj04.ctl.UserCtl"%>
-<%@page import="in.co.rays.proj04.ctl.ORSView"%>
 
 <!DOCTYPE html>
 <html>
@@ -35,33 +34,33 @@
 				</tr>
 
 				<tr>
-					<th>Login</th>
-					<td><input type=email name="login" value=""
+					<th>Login<font color="red">*</font></th>
+					<td><input type="email" name="login" value=""
 						placeholder="enter email"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("login", request)%></td>
 				</tr>
 
 				<tr>
-					<th>Password</th>
-					<td><input type=password name="password" value=""
+					<th>Password<font color="red">*</font></th>
+					<td><input type="password" name="password" value=""
 						placeholder="enter password"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("password", request)%></td>
 				</tr>
 
 				<tr>
-					<th>Date of Birth</th>
-					<td><input type=date name="dob" value=""></td>
+					<th>Date of Birth<font color="red">*</font></th>
+					<td><input type="date" name="dob" value=""></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("dob", request)%></td>
 				</tr>
 
 				<tr>
-					<th>Mobile No</th>
-					<td><input type=text name="mobileNo" value=""></td>
+					<th>Mobile No<font color="red">*</font></th>
+					<td><input type="text" name="mobileNo" value=""></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("mobileNo", request)%></td>
 				</tr>
 
 				<tr>
-					<th>Role</th>
+					<th>Role<font color="red">*</font></th>
 					<td><select name="roleId">
 							<option value="">---------select---------</option>
 							<option value="1">Admin</option>
@@ -74,7 +73,7 @@
 				</tr>
 
 				<tr>
-					<th>Gender</th>
+					<th>Gender<font color="red">*</font></th>
 					<td><select name="gender">
 							<option value="">---------select----------</option>
 							<option value="Male">Male</option>

@@ -1,2 +1,5 @@
-2026/12/28-13:04:36.786 1f20 Creating DB F:\RaysSoftware\project04-workspace\ORSproject04\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Site Characteristics Database since it was missing.
-2026/12/28-13:04:36.799 1f20 Delete type=3 #1
+2026/12/30-16:15:12.902 35a8 Recovering log #3
+2026/12/30-16:15:12.903 35a8 Level-0 table #5: started
+2026/12/30-16:15:12.905 35a8 Level-0 table #5: 130 bytes OK
+2026/12/30-16:15:12.911 35a8 Delete type=0 #3
+2026/12/30-16:15:12.911 35a8 Delete type=3 #2

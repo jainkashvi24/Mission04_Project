@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>Header Page</title>
 </head>
 <body>
 
@@ -31,6 +31,11 @@
 	<a href="<%=ORSView.WELCOME_CTL%>">Welcome</a> |
 	<a href="<%=ORSView.USER_CTL%>">Add User</a> |
 	<a href="<%=ORSView.USER_LIST_CTL%>">User List</a>|
+	<a href="<%=ORSView.COLLEGE_CTL %>">Add College</a> |
+	<a href="<%=ORSView.COLLEGE_LIST_CTL %>">College List</a> |
+	<a href="<%=ORSView.STUDENT_CTL %>">Add Student</a> |
+	
+	
 	<hr>
 </body>
 </html>

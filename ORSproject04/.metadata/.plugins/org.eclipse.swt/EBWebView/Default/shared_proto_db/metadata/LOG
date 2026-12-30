@@ -1,2 +1,5 @@
-2026/12/28-13:04:36.815 3f24 Creating DB F:\RaysSoftware\project04-workspace\ORSproject04\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\shared_proto_db\metadata since it was missing.
-2026/12/28-13:04:36.830 3f24 Delete type=3 #1
+2026/12/30-16:15:12.931 6d00 Recovering log #3
+2026/12/30-16:15:12.932 6d00 Level-0 table #5: started
+2026/12/30-16:15:12.934 6d00 Level-0 table #5: 350 bytes OK
+2026/12/30-16:15:12.939 6d00 Delete type=0 #3
+2026/12/30-16:15:12.939 6d00 Delete type=3 #2

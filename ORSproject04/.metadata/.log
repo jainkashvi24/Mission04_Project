@@ -146,3 +146,254 @@ This warning can be switched off on the Team > Git > Confirmations and Warnings 
 
 !ENTRY org.eclipse.lsp4e 1 0 2026-12-28 13:04:45.951
 !MESSAGE [Info]	[mcpGateway] registered mount 'github' (builtin::github) at http://127.0.0.1:56010/d01bfb4a-79a5-4b17-ba6d-8c74de450419/mcp [ready]
+!SESSION 2026-12-30 16:14:48.971 -----------------------------------------------
+eclipse.buildId=4.38.0.20251204-0849
+java.version=21.0.10
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Framework arguments:  -product org.eclipse.epp.package.jee.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.jee.product
+
+!ENTRY ch.qos.logback.classic 1 0 2026-12-30 16:14:55.287
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-12-30 16:15:03.937
+!MESSAGE Logback config file: F:\RaysSoftware\project04-workspace\ORSproject04\.metadata\.plugins\org.eclipse.m2e.logback\logback.2.7.101.20251017-1242.xml
+
+!ENTRY org.eclipse.ui 2 0 2026-12-30 16:15:04.690
+!MESSAGE Warnings while parsing the commands from the 'org.eclipse.ui.commands' and 'org.eclipse.ui.actionDefinitions' extension points.
+!SUBENTRY 1 org.eclipse.ui 2 0 2026-12-30 16:15:04.690
+!MESSAGE Commands should really have a category: plug-in='org.springframework.tooling.boot.ls', id='spring.initializr.addStarters', categoryId='org.eclipse.lsp4e.commandCategory'
+
+!ENTRY org.eclipse.ui 2 0 2026-12-30 16:15:05.347
+!MESSAGE Warnings while parsing the commands from the 'org.eclipse.ui.commands' and 'org.eclipse.ui.actionDefinitions' extension points.
+!SUBENTRY 1 org.eclipse.ui 2 0 2026-12-30 16:15:05.347
+!MESSAGE Commands should really have a category: plug-in='org.springframework.tooling.boot.ls', id='spring.initializr.addStarters', categoryId='org.eclipse.lsp4e.commandCategory'
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-30 16:15:13.887
+!MESSAGE [Info] Starting language server with binary lsp agent.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-30 16:15:13.890
+!MESSAGE [Info] Found native binary in fragment bundle: com.microsoft.copilot.eclipse.core.agent.win32
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-12-30 16:15:13.905
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\Admin'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-12-30 16:15:13.934
+!MESSAGE [Info] Binary agent started successfully.
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:16.003
+!MESSAGE [Info]	[ripgrep] Using tmpFolder for ripgrep: C:\Users\Admin\.cache\pkg\72dc6f288b8f13e22da7572a55f576ac335b8402e617b8aaf91f8dbf72adf1a0
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:16.003
+!MESSAGE [Info]	[lsp] GitHub Copilot Language Server 1.541.0 initialized
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:16.003
+!MESSAGE [Info]	[ripgrep] Set GITHUB_COPILOT_RIPGREP_PATH_OVERRIDE=C:\Users\Admin\.cache\pkg\72dc6f288b8f13e22da7572a55f576ac335b8402e617b8aaf91f8dbf72adf1a0\rg.exe
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:16.004
+!MESSAGE [Info]	[ripgrep] Resolved ripgrep path: C:\Users\Admin\.cache\pkg\72dc6f288b8f13e22da7572a55f576ac335b8402e617b8aaf91f8dbf72adf1a0\rg.exe
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:16.168
+!MESSAGE [Info]	[certificates] Removed 7 expired certificates
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:16.168
+!MESSAGE [Info]	[UndiciFetcher] Root certificate set changed; resetting Undici dispatchers. { certificateCount: 180 }
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:16.168
+!MESSAGE [Info]	[AuthManager] resolveSession: persisted store resolved a session
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:16.169
+!MESSAGE [Info]	[default] Policy watcher started for GitHub Copilot Plugin
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:16.169
+!MESSAGE [Info]	[AuthManager] resolveSession: persisted store resolved a session
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:16.177
+!MESSAGE [Info]	[UndiciFetcher] HTTP settings changed; resetting Undici dispatchers. {
+  proxy: 'none',
+  noProxyCount: 0,
+  proxyStrictSSL: true,
+  hasProxyAuthorization: false,
+  hasProxyKerberosServicePrincipal: false
+}
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:16.179
+!MESSAGE [Info]	[AuthManager] resolveSession: persisted store resolved a session
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:16.748
+!MESSAGE [Info]	[GithubAvailableEmbeddingTypes] Got embeddings. Primary: metis-1024-I16-Binary. Deprecated: 
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:16.767
+!MESSAGE [Info]	[UndiciFetcher] Root certificate set changed; resetting Undici dispatchers. { certificateCount: 180 }
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:17.631
+!MESSAGE [Info]	[AutoModelService] Auto model cache cleared due to token update
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:17.632
+!MESSAGE [Info]	[CopilotMCP] MCP state changed from false to true
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:17.647
+!MESSAGE [Info]	[AuthManager] resolveSession: persisted store resolved a session
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:17.648
+!MESSAGE [Info]	[AuthManager] resolveSession: persisted store resolved a session
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:17.649
+!MESSAGE [Info]	[AuthManager] resolveSession: persisted store resolved a session
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:17.651
+!MESSAGE [Info]	[AuthManager] resolveSession: persisted store resolved a session
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:17.651
+!MESSAGE [Info]	[AuthManager] resolveSession: persisted store resolved a session
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:17.651
+!MESSAGE [Info]	[BackgroundAgent] GitHub identity changed, clearing cached sessions {
+  hadPrevious: false,
+  hasCurrent: true,
+  cachedSessionCount: 0,
+  remoteSessionCount: 0
+}
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-12-30 16:15:17.661
+!MESSAGE [Info]	[AuthManager] resolveSession: persisted store resolved a session
+
+!ENTRY com.microsoft.copilot.eclipse 4 0 2026-12-30 16:15:18.813
+!MESSAGE [Error] Event broker is null
+!STACK 0
+java.lang.IllegalStateException: Event broker is null
+	at com.microsoft.copilot.eclipse.ui.chat.services.McpConfigService.<init>(McpConfigService.java:66)
+	at com.microsoft.copilot.eclipse.ui.chat.services.ChatServiceManager.<init>(ChatServiceManager.java:54)
+	at com.microsoft.copilot.eclipse.ui.CopilotUi$1.run(CopilotUi.java:123)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY com.microsoft.copilot.eclipse 4 0 2026-12-30 16:15:18.844
+!MESSAGE [Error] Chat service manager is not ready.
+!STACK 0
+java.lang.IllegalStateException: Chat service manager is not ready.
+	at com.microsoft.copilot.eclipse.ui.chat.ChatView$1.done(ChatView.java:196)
+	at org.eclipse.core.internal.jobs.JobListeners.sendEvent(JobListeners.java:153)
+	at org.eclipse.core.internal.jobs.JobListeners.sendEventsAsync(JobListeners.java:140)
+	at org.eclipse.core.internal.jobs.JobListeners.waitAndSendEvents(JobListeners.java:80)
+	at org.eclipse.core.internal.jobs.JobManager.withWriteLock(JobManager.java:571)
+	at org.eclipse.core.internal.jobs.JobManager.endJob(JobManager.java:785)
+	at org.eclipse.core.internal.jobs.WorkerPool.endJob(WorkerPool.java:118)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:83)
+
+!ENTRY org.eclipse.core.jobs 4 2 2026-12-30 16:15:18.855
+!MESSAGE An internal error occurred during: "Copilot initialization".
+!STACK 0
+java.lang.NullPointerException: Cannot invoke "org.eclipse.e4.core.services.events.IEventBroker.subscribe(String, org.osgi.service.event.EventHandler)" because "this.eventBroker" is null
+	at com.microsoft.copilot.eclipse.ui.chat.services.McpExtensionPointManager.<init>(McpExtensionPointManager.java:73)
+	at com.microsoft.copilot.eclipse.ui.chat.services.ChatServiceManager.<init>(ChatServiceManager.java:55)
+	at com.microsoft.copilot.eclipse.ui.CopilotUi$1.run(CopilotUi.java:123)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.eclipse.equinox.event 4 0 2026-12-30 16:15:18.866
+!MESSAGE Exception while dispatching event org.osgi.service.event.Event [topic=com/microsoft/copilot/eclipse/CHAT/DID_CHANGE_FEATURE_FLAGS] {org.eclipse.e4.data=com.microsoft.copilot.eclipse.core.lsp.protocol.DidChangeFeatureFlagsParams@d8f86da[configurations={tid=d7c9bdd2ee09ec4839be4f7d5b753999, exp=1798713917, iat=1798627517, sku=free_limited_copilot, proxy-ep=proxy.individual.githubcopilot.com, st=dotcom, chat=1, cit=1, editor_preview_features=1, client_byok=0, agent_mode=1, agent_mode_auto_approval=1, mcp=1, blackbird_external_indexing=1, rt=1, ip=122.181.103.185, asn=AS24560, cq=1974, sl=0, rd=1799366400},envelope={agent_mode_auto_approval=true, azure_only=false, blackbird_clientside_indexing=false, blackbird_external_indexing=true, chat_enabled=true, code_quote_enabled=true, code_review_enabled=false, codesearch=true, copilotignore_enabled=false, individual=true, public_suggestions=disabled, sku=free_limited_copilot, telemetry=enabled, tracking_id=d7c9bdd2ee09ec4839be4f7d5b753999},activeExps={},byokEnabled=true]} to handler org.eclipse.e4.ui.services.internal.events.UIEventHandler@1f9a7b27
+!STACK 0
+org.eclipse.swt.SWTException: Device is disposed
+	at org.eclipse.swt.SWT.error(SWT.java:4950)
+	at org.eclipse.swt.SWT.error(SWT.java:4865)
+	at org.eclipse.swt.SWT.error(SWT.java:4836)
+	at org.eclipse.swt.widgets.Display.error(Display.java:1334)
+	at org.eclipse.swt.widgets.Display.syncExec(Display.java:4893)
+	at org.eclipse.e4.ui.workbench.swt.DisplayUISynchronize.syncExec(DisplayUISynchronize.java:34)
+	at org.eclipse.e4.ui.services.internal.events.UIEventHandler.handleEvent(UIEventHandler.java:38)
+	at org.eclipse.equinox.internal.event.EventHandlerWrapper.handleEvent(EventHandlerWrapper.java:206)
+	at org.eclipse.equinox.internal.event.EventHandlerTracker.dispatchEvent(EventHandlerTracker.java:201)
+	at org.eclipse.equinox.internal.event.EventHandlerTracker.dispatchEvent(EventHandlerTracker.java:1)
+	at org.eclipse.osgi.framework.eventmgr.EventManager.dispatchEvent(EventManager.java:230)
+	at org.eclipse.osgi.framework.eventmgr.EventManager$EventThread.run(EventManager.java:341)
+
+!ENTRY org.eclipse.core.jobs 4 2 2026-12-30 16:15:19.071
+!MESSAGE An internal error occurred during: "Download avatar for jainkashvi24".
+!STACK 0
+org.eclipse.swt.SWTException: Device is disposed
+	at org.eclipse.swt.SWT.error(SWT.java:4950)
+	at org.eclipse.swt.SWT.error(SWT.java:4865)
+	at org.eclipse.swt.SWT.error(SWT.java:4836)
+	at org.eclipse.swt.widgets.Display.error(Display.java:1334)
+	at org.eclipse.swt.widgets.Display.internal_new_GC(Display.java:2797)
+	at org.eclipse.swt.graphics.Image$ImageHandle.getImageData(Image.java:3058)
+	at org.eclipse.swt.graphics.Image$ImageFromImageDataProviderWrapper.lambda$0(Image.java:2105)
+	at java.base/java.util.HashMap.computeIfAbsent(HashMap.java:1228)
+	at org.eclipse.swt.graphics.Image$ImageFromImageDataProviderWrapper.newImageData(Image.java:2109)
+	at org.eclipse.swt.graphics.Image$ImageFromImageDataProviderWrapper.initImage(Image.java:2098)
+	at org.eclipse.swt.graphics.Image$ImageDataLoaderStreamProviderWrapper.<init>(Image.java:2198)
+	at org.eclipse.swt.graphics.Image.<init>(Image.java:544)
+	at com.microsoft.copilot.eclipse.ui.chat.services.AvatarService$1.run(AvatarService.java:111)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.eclipse.lsp4e 4 0 2026-12-30 16:15:19.081
+!MESSAGE [Error]	[default] Failed to parse /models response from CAPI: AssertError: Expected union value
+    at AssertValue (C:\snapshot\copilot-language-server-internal\dist\main.js:1755:1717)
+    at Assert (C:\snapshot\copilot-language-server-internal\dist\main.js:1755:1796)
+    at C:\snapshot\copilot-language-server-internal\dist\main.js:1755:28462
+    at C:\snapshot\copilot-language-server-internal\dist\main.js:1755:29070
+    at Array.reduce (<anonymous>)
+    at ParseValue (C:\snapshot\copilot-language-server-internal\dist\main.js:1755:28967)
+    at Object.Parse (C:\snapshot\copilot-language-server-internal\dist\main.js:1755:29317)
+    at t.parseModelsResponse (C:\snapshot\copilot-language-server-internal\dist\main.js:1755:30267)
+    at t.fetchImpl (C:\snapshot\copilot-language-server-internal\dist\main.js:1755:30882)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  error: {
+    type: 62,
+    schema: { anyOf: [Array], [Symbol(TypeBox.Kind)]: 'Union' },
+    path: '/data/16/capabilities/type',
+    value: 'decisions',
+    message: 'Expected union value',
+    errors: [
+      [ValueErrorIterator],
+      [ValueErrorIterator],
+      [ValueErrorIterator]
+    ]
+  }
+}
+
+!ENTRY org.eclipse.oomph.ui 4 0 2026-12-30 16:15:19.132
+!MESSAGE java.lang.ExceptionInInitializerError
+!STACK 0
+java.lang.ExceptionInInitializerError
+	at org.eclipse.oomph.setup.ui.recorder.RecorderManager.<clinit>(RecorderManager.java:114)
+	at org.eclipse.oomph.setup.ui.SetupUIPlugin.performStartup(SetupUIPlugin.java:230)
+	at org.eclipse.oomph.setup.ui.EarlyStartup.earlyStartup(EarlyStartup.java:23)
+	at org.eclipse.oomph.internal.ui.EarlyStart.run(EarlyStart.java:119)
+	at org.eclipse.oomph.internal.ui.EarlyStart$1.run(EarlyStart.java:98)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.osgi.framework.BundleContext.getServiceReference(java.lang.Class)" because "context" is null
+	at org.eclipse.oomph.p2.internal.core.AgentManagerImpl.getCurrentAgent(AgentManagerImpl.java:207)
+	at org.eclipse.oomph.p2.core.P2Util.getCurrentProvisioningAgent(P2Util.java:117)
+	at org.eclipse.oomph.setup.internal.core.util.SetupCoreUtil.<clinit>(SetupCoreUtil.java:158)
+	... 6 more
+
+!ENTRY org.eclipse.core.jobs 2 2 2026-12-30 16:15:20.405
+!MESSAGE Job found still running after platform shutdown.  Jobs should be canceled by the plugin that scheduled them during shutdown: com.microsoft.copilot.eclipse.ui.chat.services.ModelService$1 RUNNING
+	 at java.base/jdk.internal.misc.Unsafe.park(Native Method)
+	 at java.base/java.util.concurrent.locks.LockSupport.park(LockSupport.java:221)
+	 at java.base/java.util.concurrent.CompletableFuture$Signaller.block(CompletableFuture.java:1864)
+	 at java.base/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3780)
+	 at java.base/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3725)
+	 at java.base/java.util.concurrent.CompletableFuture.waitingGet(CompletableFuture.java:1898)
+	 at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
+	 at com.microsoft.copilot.eclipse.ui.chat.services.ModelService.fetchCopilotModels(ModelService.java:212)
+	 at com.microsoft.copilot.eclipse.ui.chat.services.ModelService$1.run(ModelService.java:192)
+	 at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.eclipse.core.jobs 2 2 2026-12-30 16:15:20.405
+!MESSAGE Job found still running after platform shutdown.  Jobs should be canceled by the plugin that scheduled them during shutdown: com.microsoft.copilot.eclipse.ui.chat.services.ModelService$1 RUNNING
+	 at java.base/jdk.internal.misc.Unsafe.park(Native Method)
+	 at java.base/java.util.concurrent.locks.LockSupport.park(LockSupport.java:221)
+	 at java.base/java.util.concurrent.CompletableFuture$Signaller.block(CompletableFuture.java:1864)
+	 at java.base/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3780)
+	 at java.base/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3725)
+	 at java.base/java.util.concurrent.CompletableFuture.waitingGet(CompletableFuture.java:1898)
+	 at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
+	 at com.microsoft.copilot.eclipse.ui.chat.services.ModelService.fetchCopilotModels(ModelService.java:212)
+	 at com.microsoft.copilot.eclipse.ui.chat.services.ModelService$1.run(ModelService.java:192)
+	 at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)

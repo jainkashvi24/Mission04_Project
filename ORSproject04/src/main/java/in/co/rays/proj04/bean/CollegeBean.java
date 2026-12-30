@@ -58,7 +58,7 @@ public class CollegeBean extends BaseBean {
 			this.setAddress(rs.getString("address"));
 			this.setState(rs.getString("state"));
 			this.setCity(rs.getString("city"));
-			this.setPhoneNo(rs.getString("phoneNo"));
+			this.setPhoneNo(rs.getString("phone_No"));
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

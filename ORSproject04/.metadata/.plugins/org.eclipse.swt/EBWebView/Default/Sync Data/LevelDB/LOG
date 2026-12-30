@@ -1,2 +1,5 @@
-2026/12/28-13:04:36.787 2a84 Creating DB F:\RaysSoftware\project04-workspace\ORSproject04\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Sync Data\LevelDB since it was missing.
-2026/12/28-13:04:36.801 2a84 Delete type=3 #1
+2026/12/30-16:15:12.902 4cc0 Recovering log #3
+2026/12/30-16:15:12.902 4cc0 Level-0 table #5: started
+2026/12/30-16:15:12.905 4cc0 Level-0 table #5: 136 bytes OK
+2026/12/30-16:15:12.910 4cc0 Delete type=0 #3
+2026/12/30-16:15:12.910 4cc0 Delete type=3 #2
