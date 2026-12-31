@@ -10,6 +10,7 @@
 <title>Student View</title>
 </head>
 <body>
+<%@include file="Header.jsp" %>
 	<div align="center">
 		<h1>Add Student</h1>
 		<h2 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h2>
@@ -74,6 +75,6 @@
 			</table>
 		</form>
 	</div>
-
+<%@include file="Footer.jsp" %>
 </body>
 </html>

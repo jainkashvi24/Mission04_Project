@@ -55,7 +55,7 @@ public abstract class BaseBean {
 		try {
 			this.setId(rs.getLong("id"));
 			this.setCreatedBy(rs.getString("created_By"));
-			this.setModifiedBy(rs.getString("modified_By"));
+			this.setModifiedBy(rs.getString("modified_by"));
 			this.setCreatedDatetime(rs.getTimestamp("created_datetime"));
 			this.setModifiedDatetime(rs.getTimestamp("modified_datetime"));
 		} catch (Exception e) {
