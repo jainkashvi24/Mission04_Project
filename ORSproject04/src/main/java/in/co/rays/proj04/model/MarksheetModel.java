@@ -2,6 +2,9 @@ package in.co.rays.proj04.model;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 
 import in.co.rays.proj04.bean.MarksheetBean;
 import in.co.rays.proj04.exception.ApplicationException;
@@ -136,6 +139,34 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 
 	public MarksheetBean findByRollNo(String roll) throws ApplicationException {
 		return findByUniqueColumn("roll_no", roll);
+	}
+
+	public List<MarksheetBean> getMeritList() throws ApplicationException {
+
+		Connection conn = null;
+		List<MarksheetBean> list = new ArrayList<MarksheetBean>();
+		StringBuffer sql = new StringBuffer(
+				"Select * from " + getTable() + " where physics>=33 and chemistry>=33 and maths>=33");
+		sql.append(" order by(physics+chemistry+maths) desc limit 0,5");
+
+		System.out.print("sql=======>" + sql.toString());
+		try {
+			conn = JDBCDataSource.getConnection();
+			PreparedStatement pstmt = conn.prepareStatement(sql.toString());
+			ResultSet rs = pstmt.executeQuery();
+			while (rs.next()) {
+				MarksheetBean bean = getBean();
+				bean.setResultset(rs);
+				list.add(bean);
+			}
+			pstmt.close();
+		} catch (Exception e) {
+			e.printStackTrace();
+			throw new ApplicationException("Exception in getting merit List");
+		} finally {
+			JDBCDataSource.closeConnection(conn);
+		}
+		return list;
 	}
 
 }

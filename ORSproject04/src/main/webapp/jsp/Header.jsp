@@ -44,6 +44,7 @@
 	<a href="<%=ORSView.SUBJECT_LIST_CTL%>">Subject List</a> |
 	<a href="<%=ORSView.FACULTY_CTL%>">Add Faculty</a> |
 	<a href="<%=ORSView.FACULTY_LIST_CTL%>">Faculty List</a> |
+	<a href="<%=ORSView.MARKSHEET_MERIT_LIST_CTL %>">Merit MarkSheet</a>
 
 	<hr>
 </body>

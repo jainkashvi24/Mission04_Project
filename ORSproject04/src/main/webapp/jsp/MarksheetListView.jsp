@@ -39,12 +39,17 @@
 					<th>Physics</th>
 					<th>Chemistry</th>
 					<th>Maths</th>
+					<th>Total</th>
+					<th>Percentage</th>
+					<th>Result</th>
 					<th>Edit</th>
 				</tr>
 
 				<%
 				while (it.hasNext()) {
 					MarksheetBean bean = it.next();
+					int total = (bean.getPhysics() + bean.getChemistry() + bean.getMaths());
+					double percentage = ((total) / 3);
 				%>
 
 				<tr align="center">
@@ -57,6 +62,17 @@
 					<td><%=bean.getPhysics()%></td>
 					<td><%=bean.getChemistry()%></td>
 					<td><%=bean.getMaths()%></td>
+					<td><%=total%></td>
+					<td><%=percentage + "%"%></td>
+					<td>
+						<%
+						if (bean.getPhysics() >= 33 && bean.getChemistry() >= 33 && bean.getMaths() >= 33) {
+						%> <span style="color: green"><%="Pass"%></span> <%
+ } else {
+ %> <span style="color: red"><%="Fail"%></span> <%
+ }
+ %>
+					</td>
 					<td><a href=#>Edit</a></td>
 				</tr>
 

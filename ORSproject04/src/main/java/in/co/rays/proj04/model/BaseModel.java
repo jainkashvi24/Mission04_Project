@@ -120,7 +120,6 @@ public abstract class BaseModel<T extends BaseBean> {
 	}
 
 	public List<T> search(T bean, int pageNo, int pageSize) throws ApplicationException {
-		bean = null;
 		Connection conn = null;
 		ArrayList<T> list = new ArrayList<T>();
 		StringBuffer sql = new StringBuffer("Select * from " + getTable() + " where 1=1");
